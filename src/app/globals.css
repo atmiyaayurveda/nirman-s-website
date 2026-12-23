@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+:root {
+  --nirmaan-navy: #001f3f;
+  --nirmaan-navy-deep: #00142b;
+  --nirmaan-ivory: #fffff0;
+  --nirmaan-ivory-soft: #faf7e8;
+  --nirmaan-gold: #f5b700;
+  --nirmaan-gold-dark: #92400e;
+  --nirmaan-ink: #0f172a;
+  --nirmaan-muted: #475569;
+  --nirmaan-border: #e5dec9;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--nirmaan-ivory);
+    color: var(--nirmaan-navy);
+  }
+
+  body {
+    background-color: var(--nirmaan-ivory);
+    color: var(--nirmaan-navy);
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+  }
+
+  /* R-39: Every enabled interactive control shows pointer cursor; disabled shows not-allowed */
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="switch"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  /* R-32: High-contrast visible keyboard focus ring */
+  :focus-visible {
+    outline: 3px solid #d97706;
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+/* R-39: Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
