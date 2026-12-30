@@ -5,12 +5,30 @@ import React, { useState } from "react";
 export default function NewsletterPage() {
   const [email, setEmail] = useState("");
   const [role, setRole] = useState("Parent");
+  const [website, setWebsite] = useState("");
   const [subscribed, setSubscribed] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email.includes("@")) return;
-    setSubscribed(true);
+    if (sending) return;
+    setSending(true);
+    setError("");
+    try {
+      const res = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, role, website }),
+      });
+      const result = await res.json();
+      if (result.ok) setSubscribed(true);
+      else setError(res.status === 400 ? result.error : "Sorry, you were not subscribed. Please try again in a few minutes.");
+    } catch {
+      setError("Sorry, you were not subscribed. Please check your internet connection and try again.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -23,7 +41,7 @@ export default function NewsletterPage() {
 
         {subscribed ? (
           <div role="status" className="bg-emerald-50 border border-emerald-300 text-emerald-900 p-4 rounded-xl text-sm font-semibold">
-            Subscribed {email} ({role}) in your local session preferences.
+            Thank you. {email} is now on our update list.
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -40,8 +58,15 @@ export default function NewsletterPage() {
                 <option>Instructional Designer</option>
               </select>
             </div>
-            <button type="submit" className="bg-[#f5b700] hover:bg-amber-300 text-[#001f3f] font-bold px-6 py-3 rounded-xl text-sm min-h-[44px]">
-              Subscribe for Updates
+            <div className="hidden" aria-hidden="true">
+              <label htmlFor="nl-website">Leave this empty</label>
+              <input id="nl-website" type="text" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
+            </div>
+            {error && (
+              <p role="alert" className="text-sm text-red-800 bg-red-50 border border-red-300 p-3 rounded-xl">{error}</p>
+            )}
+            <button type="submit" disabled={sending} className="disabled:opacity-60 bg-[#f5b700] hover:bg-amber-300 text-[#001f3f] font-bold px-6 py-3 rounded-xl text-sm min-h-[44px]">
+              {sending ? "Subscribing..." : "Subscribe for Updates"}
             </button>
           </form>
         )}

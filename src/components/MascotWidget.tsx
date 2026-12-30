@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useNirmaan } from "@/lib/nirmaanStore";
 
 export function MascotWidget() {
-  const { children, activeChildId, voiceNarration, toggleVoiceNarration, speakText } = useNirmaan();
+  const { children, activeChildId, voiceNarration, toggleVoiceNarration, speakText, addNote } = useNirmaan();
   const [open, setOpen] = useState(false);
   const [question, setQuestion] = useState("");
   const [sentNote, setSentNote] = useState<string | null>(null);
@@ -40,7 +40,13 @@ export function MascotWidget() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!question.trim()) return;
-    setSentNote("Question saved in your local guide log. A parent or teacher can also review it in Collab or Notes.");
+    addNote({
+      title: `Question from ${activeChild?.name.split(" ")[0] || "your child"}`,
+      author: activeChild?.name.split(" ")[0] || "Child",
+      category: "Study",
+      content: question.trim(),
+    });
+    setSentNote("Saved in Notes on this device. Ask your parent or teacher to open Notes and read it.");
     setQuestion("");
   };
 
@@ -60,7 +66,7 @@ export function MascotWidget() {
               </span>
               <div>
                 <div className="text-sm font-bold">Nirmaan Mascot Guide</div>
-                <div className="text-xs text-slate-300">Concept placeholder (unapproved design)</div>
+                <div className="text-xs text-slate-300">Here to help you learn</div>
               </div>
             </div>
             <button
@@ -108,7 +114,7 @@ export function MascotWidget() {
 
             <form onSubmit={handleSubmit} className="space-y-2 border-t border-slate-200 pt-3">
               <label htmlFor="mascot-question" className="block text-xs font-bold text-[#001f3f]">
-                Questions? Leave a note for parent/teacher
+                Leave a question for your parent or teacher
               </label>
               <input
                 id="mascot-question"
@@ -122,7 +128,7 @@ export function MascotWidget() {
                 type="submit"
                 className="w-full bg-[#f5b700] hover:bg-amber-300 text-[#001f3f] font-bold text-xs py-2.5 rounded-lg min-h-[40px]"
               >
-                Send Question
+                Save Question
               </button>
               {sentNote && <p className="text-xs text-emerald-800 bg-emerald-50 p-2 rounded-lg">{sentNote}</p>}
             </form>

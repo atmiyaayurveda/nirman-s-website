@@ -11,12 +11,35 @@ export default function ServicesPage() {
   const [serviceType, setServiceType] = useState("Custom 3D Virtual Lab");
   const [budget, setBudget] = useState("$2,000 - $5,000");
   const [details, setDetails] = useState("");
+  const [website, setWebsite] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !email.includes("@")) return;
-    setSubmitted(true);
+    if (sending) return;
+    setSending(true);
+    setError("");
+    try {
+      const res = await fetch("/api/inquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, org, email, serviceType, budget, details, website }),
+      });
+      const result = await res.json();
+      if (result.ok) {
+        setSubmitted(true);
+      } else if (res.status === 400) {
+        setError(result.error);
+      } else {
+        setError("Sorry, your inquiry was not sent. Your answers are still here, so please try again in a few minutes.");
+      }
+    } catch {
+      setError("Sorry, your inquiry was not sent. Please check your internet connection and try again.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -121,9 +144,9 @@ export default function ServicesPage() {
           <h2 className="font-display text-2xl font-bold text-[#001f3f]">Commission Inquiry</h2>
           {submitted ? (
             <div role="status" className="bg-emerald-50 border border-emerald-300 text-emerald-900 p-5 rounded-xl space-y-2">
-              <div className="font-bold text-base">Inquiry Recorded Locally</div>
+              <div className="font-bold text-base">Inquiry Sent</div>
               <p className="text-sm">
-                Thank you, {name}. Your brief for <strong>{serviceType}</strong> ({budget}) is ready. Click below if you want to submit another brief.
+                Thank you, {name}. Your brief for <strong>{serviceType}</strong> ({budget}) has been sent to our team.
               </p>
               <button
                 type="button"
@@ -175,8 +198,15 @@ export default function ServicesPage() {
                 <label htmlFor="srv-details" className="block text-xs font-bold text-[#001f3f] mb-1">Curriculum / Project Notes</label>
                 <textarea id="srv-details" rows={3} value={details} onChange={(e) => setDetails(e.target.value)} className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" placeholder="Describe grade level, learning goals, and LMS requirements..." />
               </div>
-              <button type="submit" className="w-full bg-[#f5b700] hover:bg-amber-300 text-[#001f3f] font-bold py-3 rounded-xl text-sm min-h-[44px]">
-                Submit Commission Inquiry
+              <div className="hidden" aria-hidden="true">
+                <label htmlFor="srv-website">Leave this empty</label>
+                <input id="srv-website" type="text" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
+              </div>
+              {error && (
+                <p role="alert" className="text-sm text-red-800 bg-red-50 border border-red-300 p-3 rounded-xl">{error}</p>
+              )}
+              <button type="submit" disabled={sending} className="disabled:opacity-60 w-full bg-[#f5b700] hover:bg-amber-300 text-[#001f3f] font-bold py-3 rounded-xl text-sm min-h-[44px]">
+                {sending ? "Sending..." : "Submit Commission Inquiry"}
               </button>
             </form>
           )}

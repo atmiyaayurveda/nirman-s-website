@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { FEATURES } from "@/data/features";
 import {
   BUILDER_TEMPLATES,
   BUILDER_TIERS,
@@ -454,7 +455,7 @@ export default function BuilderPage() {
       </section>
 
       {/* Made for the people who teach little ones + Builder Plans with Yearly/Monthly Toggle */}
-      <section className="space-y-4">
+      {FEATURES.builderPlans && <section className="space-y-4">
         <div className="flex flex-wrap justify-between items-center gap-3">
           <h2 className="font-display text-2xl font-bold text-[#001f3f]">
             Builder Plans (Reference Schedule)
@@ -502,7 +503,7 @@ export default function BuilderPage() {
             );
           })}
         </div>
-      </section>
+      </section>}
     </div>
   );
 }

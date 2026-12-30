@@ -101,18 +101,18 @@ export default function HomePage() {
               <p className="text-base sm:text-lg font-medium text-slate-700">{copy.sub}</p>
             </div>
 
-            {/* Proof Pills matching Lesson2Play Homepage Screenshot */}
+            {/* Facts counted from the catalogue. Do not add visitor numbers unless they are real. */}
             <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1 text-xs sm:text-sm font-bold text-[#001f3f]">
               <span className="bg-white border border-[#e5dec9] px-3.5 py-1.5 rounded-full shadow-sm inline-flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-600" aria-hidden="true" />
-                <span>6 learning right now</span>
+                <span>Playgroup to 10th Standard</span>
               </span>
               <span className="bg-white border border-[#e5dec9] px-3.5 py-1.5 rounded-full shadow-sm inline-flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#f5b700]" aria-hidden="true" />
-                <span>{(261801 + localPlayMinutes).toLocaleString("en-US")}+ minutes of play</span>
+                <span>{GAMES_CATALOG.length} games and labs</span>
               </span>
               <span className="bg-white border border-[#e5dec9] px-3.5 py-1.5 rounded-full shadow-sm">
-                3,800+ teachers, parents and students worldwide
+                {PLAYBOOKS_CATALOG.length} interactive Playbooks
               </span>
             </div>
           </div>

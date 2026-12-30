@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { FEATURES } from "@/data/features";
 import { usePathname } from "next/navigation";
 import { useNirmaan, type LanguageCode } from "@/lib/nirmaanStore";
 import { GAMES_CATALOG } from "@/data/gamesCatalog";
@@ -36,7 +37,7 @@ const MORE_NAV = [
   { href: "/notes", label: "Notes" },
   { href: "/collab", label: "Collab" },
   { href: "/learning-games", label: "Topics & Challenges" },
-  { href: "/partners", label: "Partners" },
+  ...(FEATURES.partnerProgramme ? [{ href: "/partners", label: "Partners" }] : []),
   { href: "/newsletter", label: "Newsletter" },
 ];
 

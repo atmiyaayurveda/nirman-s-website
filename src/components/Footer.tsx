@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { FEATURES } from "@/data/features";
 import { GAMES_CATALOG } from "@/data/gamesCatalog";
 import { useNirmaan, type LanguageCode } from "@/lib/nirmaanStore";
 import { NirmaanCrest } from "./Navbar";
@@ -53,7 +54,9 @@ export function Footer() {
             <li><Link href="/services" className="hover:text-[#f5b700] transition-colors">Services</Link></li>
             <li><Link href="/diy" className="hover:text-[#f5b700] transition-colors">DIY Workshop</Link></li>
             <li><Link href="/newsletter" className="hover:text-[#f5b700] transition-colors">Newsletter</Link></li>
-            <li><Link href="/partners" className="hover:text-[#f5b700] transition-colors">Partners: Earn 30%</Link></li>
+            {FEATURES.partnerProgramme && (
+              <li><Link href="/partners" className="hover:text-[#f5b700] transition-colors">Partners: Earn 30%</Link></li>
+            )}
             <li><Link href="/settings" className="hover:text-[#f5b700] transition-colors">My account</Link></li>
           </ul>
         </div>
