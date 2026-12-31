@@ -1,21 +1,25 @@
-import Link from "next/link";
+import { LegalOutline } from "@/components/LegalOutline";
 
 export default function PrivacyPage() {
   return (
-    <div className="max-w-4xl mx-auto w-full px-4 sm:px-6 py-10 space-y-6">
-      <h1 className="font-display text-3xl font-bold text-[#001f3f]">Child Safety &amp; Privacy Policy</h1>
-      <div className="bg-white rounded-2xl border border-[#e5dec9] p-6 space-y-4 text-sm text-slate-800 leading-relaxed">
-        <p>
-          <strong>Parent-Managed Accounts:</strong> Nirmaan&apos;s Website is built for children from Playgroup to 10th Standard under parent supervision. Parents create and manage family accounts and child stage profiles.
-        </p>
-        <p>
-          <strong>Student Class Links Without Accounts:</strong> Teachers and parents can share direct Playbook chapter links or Game Builder student links so learners practice without creating personal accounts or sharing emails.
-        </p>
-        <p>
-          <strong>Local Session Storage:</strong> In this local build, planner tasks, journals, notes, and custom games are stored only in your browser&apos;s local storage and can be cleared at any time in{" "}
-          <Link href="/settings" className="font-bold text-[#92400e] underline">Account Settings</Link>.
-        </p>
-      </div>
-    </div>
+    <LegalOutline
+      title="Privacy"
+      sections={[
+        { heading: "Who we are and contact", note: "Working title site for families. Contact placeholders are on the Contact page." },
+        { heading: "What data we collect from parents and children", note: "This build stores parent name, email, mobile, child first name, stage, planner, journal and notes in the browser." },
+        { heading: "Why", note: "To run the family planner and the 16 sections." },
+        { heading: "Parental consent", note: "A labelled placeholder is shown at sign-up. The method is Open." },
+        { heading: "Children's data", note: "Children use the site through a parent account." },
+        { heading: "No tracking or targeted ads", note: "This site uses no analytics and no advertising scripts." },
+        { heading: "Storage and retention", note: "Local browser storage key nirmaan_site_state_v1. Parents can clear it in Settings." },
+        { heading: "Sharing", note: "Friends Circle sample groups stay on this device in this build." },
+        { heading: "Parents' rights", note: "Access, correction, deletion and withdraw consent are listed here for the lawyer to complete." },
+        { heading: "Security", note: "Lawyer to draft." },
+        { heading: "Cookies and local storage", note: "Only essential local storage is used. No non-essential cookies." },
+        { heading: "Grievance contact", note: "See Contact." },
+        { heading: "Changes", note: "Lawyer to draft." },
+        { heading: "Date", note: "Outline prepared 31 December 2026." },
+      ]}
+    />
   );
 }
