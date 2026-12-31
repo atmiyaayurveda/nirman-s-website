@@ -1,0 +1,47 @@
+import type { MetadataRoute } from "next";
+
+const routes = [
+  "/",
+  "/dashboard",
+  "/kids",
+  "/family",
+  "/family-time",
+  "/cards",
+  "/learning",
+  "/learning-content",
+  "/learning/value-lessons",
+  "/stories",
+  "/games",
+  "/games/quiz",
+  "/games/experiments",
+  "/games/make-your-own",
+  "/activities",
+  "/activities/make-and-do",
+  "/weekly-challenge",
+  "/rewards",
+  "/play",
+  "/journaling",
+  "/notes",
+  "/journal",
+  "/collab",
+  "/friends-circle",
+  "/community",
+  "/sports",
+  "/heroes",
+  "/healthy-habits",
+  "/health",
+  "/how-it-works",
+  "/privacy",
+  "/privacy-safety",
+  "/terms",
+  "/contact",
+  "/refund-policy",
+  "/shipping-policy",
+  "/settings",
+  "/auth/login",
+  "/auth/signup",
+];
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  return routes.map((path) => ({ url: path, changeFrequency: "weekly", priority: path === "/" ? 1 : 0.6 }));
+}

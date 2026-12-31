@@ -1,68 +1,56 @@
 ﻿"use client";
 
-import React from "react";
-import Link from "next/link";
-import { useNirmaan } from "@/lib/nirmaanStore";
+import { useState } from "react";
+import { PageShell } from "@/components/PageShell";
+import { DiyaProgress } from "@/components/DiyaProgress";
+import { dailyProgress, useNirmaan, weeklyProgress } from "@/lib/nirmaanStore";
+import { siteConfig } from "@/config/site";
 
-export default function RewardsSectionPage() {
-  const { children, activeChildId, completedGames, playbookSteps } = useNirmaan();
-  const activeChild = children.find((c) => c.id === activeChildId) || children[0];
-  const totalPlaybookSteps = Object.values(playbookSteps).reduce((s, arr) => s + arr.length, 0);
-
-  const level = Math.floor(activeChild.stars / 25) + 1;
+export default function RewardsPage() {
+  const store = useNirmaan();
+  const child = store.activeChild;
+  const [printTitle, setPrintTitle] = useState<string | null>(null);
+  if (!child) {
+    return <PageShell title="Rewards & Achievements" eyebrow="Section 9"><p>View a sample family or add a child to see rewards.</p></PageShell>;
+  }
+  const daily = dailyProgress(store.tasks, child.id);
+  const weekly = weeklyProgress(store.weekly, child.id);
+  const level = Math.floor(child.stars / 25) + 1;
+  const certs = store.certificates.filter((c) => c.childId === child.id);
 
   return (
-    <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 py-10 space-y-8">
-      <div className="bg-[#001f3f] text-white rounded-2xl p-6 sm:p-8 flex flex-wrap justify-between items-center gap-4">
-        <div className="space-y-1.5">
-          <div className="text-xs font-bold text-[#f5b700]">Nirmaan Section 11 | Effort &amp; Progress</div>
-          <h1 className="font-display text-3xl sm:text-4xl font-bold">Rewards &amp; Achievements</h1>
-          <p className="text-sm text-slate-200">
-            Celebrating steady effort, daily streaks, labs completed, and kind habits for {activeChild.name}.
-          </p>
-        </div>
-        <div className="bg-white/10 border border-white/20 px-5 py-3 rounded-xl">
-          <div className="text-xs text-slate-200">Level {level} Explorer</div>
-          <div className="text-2xl font-extrabold text-[#f5b700]">{activeChild.stars} Stars</div>
-        </div>
+    <PageShell title="Rewards & Achievements" eyebrow="Section 9" sample={store.sampleMode} tagline="Encouragement after effort. A missed day never takes rewards away.">
+      <div className="grid md:grid-cols-2 gap-4">
+        <DiyaProgress done={daily.done} total={daily.total} label="Progress" />
+        <DiyaProgress done={weekly.done} total={weekly.total} label="Weekly Progress" emptyLabel="No challenge this week" />
       </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="bg-white rounded-2xl border border-[#e5dec9] p-5 space-y-1">
-          <div className="text-xs font-bold text-[#92400e]">Daily Streak</div>
-          <div className="text-2xl font-extrabold text-[#001f3f]">{activeChild.streakDays} Days</div>
-          <p className="text-xs text-slate-600">Updated as planner tasks are approved by parents.</p>
-        </div>
-        <div className="bg-white rounded-2xl border border-[#e5dec9] p-5 space-y-1">
-          <div className="text-xs font-bold text-[#92400e]">Labs &amp; Games Finished</div>
-          <div className="text-2xl font-extrabold text-[#001f3f]">{completedGames.length}</div>
-          <p className="text-xs text-slate-600">Earned across virtual labs, sandboxes, and Builder games.</p>
-        </div>
-        <div className="bg-white rounded-2xl border border-[#e5dec9] p-5 space-y-1">
-          <div className="text-xs font-bold text-[#92400e]">Playbook Chapter Steps</div>
-          <div className="text-2xl font-extrabold text-[#001f3f]">{totalPlaybookSteps}</div>
-          <p className="text-xs text-slate-600">Completed across Hook-to-Review chapters.</p>
-        </div>
+      <div className="grid sm:grid-cols-4 gap-3">
+        <div className="card p-4"><p className="text-sm">Stars</p><p className="text-3xl font-display">{child.stars}</p></div>
+        <div className="card p-4"><p className="text-sm">Level</p><p className="text-3xl font-display">{level}</p></div>
+        <div className="card p-4"><p className="text-sm">Streak</p><p className="text-3xl font-display">{child.streakDays} days</p></div>
+        <div className="card p-4"><p className="text-sm">Badges</p><p className="text-3xl font-display">{child.badges.length}</p></div>
       </div>
-
-      <section className="bg-white rounded-2xl border border-[#e5dec9] p-6 space-y-4">
-        <h2 className="font-display text-2xl font-bold text-[#001f3f]">Collected Badges</h2>
-        <div className="flex flex-wrap gap-3">
-          {activeChild.badges.map((b) => (
-            <div key={b} className="bg-[#faf7e8] border-2 border-[#f5b700] text-[#001f3f] font-bold text-sm px-4 py-2.5 rounded-xl">
-              {b}
-            </div>
-          ))}
-        </div>
-        <div className="pt-2 flex flex-wrap gap-3">
-          <Link href="/games" className="bg-[#001f3f] text-white font-bold px-4 py-2.5 rounded-xl text-xs min-h-[40px] inline-flex items-center">
-            Earn More Stars in Games
-          </Link>
-          <Link href="/dashboard" className="border border-[#001f3f] text-[#001f3f] font-bold px-4 py-2.5 rounded-xl text-xs min-h-[40px] inline-flex items-center">
-            Check Planner Tasks
-          </Link>
-        </div>
+      <section className="card p-5">
+        <h2 className="text-2xl">Badges</h2>
+        <div className="flex flex-wrap gap-2 mt-3">{child.badges.map((b) => <span key={b} className="px-3 py-2 rounded-full bg-[var(--sandalwood)]">{b}</span>)}</div>
+        <p className="text-sm mt-3">Shared group badge rule is Open.</p>
       </section>
-    </div>
+      <section className="card p-5 space-y-3">
+        <h2 className="text-2xl">Certificates</h2>
+        <button type="button" className="btn btn-primary" onClick={() => store.addCertificate(child.id, "Steady effort")}>Create certificate</button>
+        {certs.map((c) => (
+          <button key={c.id} type="button" className="btn btn-secondary" onClick={() => setPrintTitle(c.title)}>View {c.title}</button>
+        ))}
+      </section>
+      {printTitle && (
+        <article className="card p-10 text-center border-4 border-[var(--gold)]">
+          <p className="text-[var(--gold-text)]">{siteConfig.siteName}</p>
+          <h2 className="text-4xl mt-4">Certificate</h2>
+          <p className="mt-4 text-xl">{child.firstName}</p>
+          <p>{printTitle}</p>
+          <button type="button" className="btn btn-primary mt-6 no-print" onClick={() => window.print()}>Print</button>
+        </article>
+      )}
+    </PageShell>
   );
 }
