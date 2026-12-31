@@ -1,11 +1,11 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { siteConfig } from "@/config/site";
 import { dailyProgress, useNirmaan } from "@/lib/nirmaanStore";
 import { flameStage } from "@/lib/progress";
+import { useState } from "react";
 
 const TIPS: Record<string, string> = {
   "/": "Welcome. Choose Parent Account or Kids' Home.",
@@ -35,11 +35,27 @@ const TIPS: Record<string, string> = {
 
 export function MascotGuide() {
   const pathname = usePathname();
-  const { hideMascot, activeChild, tasks, speakText, reduceMotion } = useNirmaan();
+  const { hideMascot, activeChild, tasks, speakText, reduceMotion, addNote, children, activeChildId } = useNirmaan();
   const [open, setOpen] = useState(false);
+  const [question, setQuestion] = useState("");
+  const [sentNote, setSentNote] = useState<string | null>(null);
   const progress = activeChild ? dailyProgress(tasks, activeChild.id) : { done: 0, total: 0 };
   const stage = flameStage(progress.done, progress.total);
   const tip = TIPS[pathname] || TIPS[Object.keys(TIPS).find((key) => pathname.startsWith(key) && key !== "/") || "/"] || "Take one steady step.";
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!question.trim()) return;
+    const child = children.find((c) => c.id === activeChildId) || children[0];
+    addNote({
+      title: `Question from ${child?.firstName || "your child"}`,
+      author: child?.firstName || "Child",
+      category: "Study",
+      content: question.trim(),
+    });
+    setSentNote("Saved in Notes on this device. Ask your parent or teacher to open Notes and read it.");
+    setQuestion("");
+  };
 
   if (hideMascot) return null;
 
@@ -62,6 +78,7 @@ export function MascotGuide() {
               className="mx-auto rounded-2xl"
             />
             <p className="text-sm text-[var(--brown)]">Concept placeholder. A designer will redraw the final art. The mascot name is still open.</p>
+            <p className="text-sm text-[var(--brown)]">Here to help you learn</p>
             <p className="text-sm">{tip}</p>
             <p className="text-sm text-[var(--brown)]">
               Daily flame: {stage === 1 ? "small" : stage === 2 ? "brighter" : "glowing"} · {progress.total ? `${progress.done} of ${progress.total} done` : "No tasks planned"}
@@ -69,12 +86,31 @@ export function MascotGuide() {
             <button type="button" className="btn btn-primary w-full" onClick={() => speakText(tip)}>
               Read aloud
             </button>
+            <form onSubmit={handleSubmit} className="space-y-2 border-t border-[var(--line)] pt-3">
+              <label htmlFor="mascot-question" className="block text-xs font-bold text-[var(--maroon)]">
+                Leave a question for your parent or teacher
+              </label>
+              <input
+                id="mascot-question"
+                value={question}
+                onChange={(e) => setQuestion(e.target.value)}
+                className="w-full px-3 py-2 rounded-xl border border-[var(--sand)] text-sm"
+                placeholder="Type your question here..."
+              />
+              <button
+                type="submit"
+                className="w-full bg-[var(--gold)] hover:bg-[var(--gold-dark)] text-[var(--maroon)] font-bold text-xs py-2.5 rounded-lg min-h-[40px]"
+              >
+                Save Question
+              </button>
+              {sentNote && <p className="text-xs text-[var(--emerald)] bg-[var(--emerald-light)] p-2 rounded-lg">{sentNote}</p>}
+            </form>
           </div>
         </div>
       )}
       <button
         type="button"
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => setOpen((v: boolean) => !v)}
         aria-expanded={open}
         className="flex items-center gap-2 rounded-full bg-[var(--maroon)] text-[var(--ivory)] pl-1 pr-4 py-1 shadow-[var(--shadow-raised)] min-h-12"
       >

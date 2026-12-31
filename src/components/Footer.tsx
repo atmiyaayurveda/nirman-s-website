@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { CATEGORIES } from "@/data/sections";
+import { FEATURES } from "@/data/features";
 
 export function Footer() {
   return (
@@ -24,6 +25,11 @@ export function Footer() {
             <li><Link href="/family-time">Family Time</Link></li>
             <li><Link href="/settings">Settings</Link></li>
           </ul>
+          {FEATURES.partnerProgramme && (
+            <ul className="mt-3 space-y-2 text-sm">
+              <li><Link href="/partners" className="hover:underline">Partners: Earn 30%</Link></li>
+            </ul>
+          )}
         </div>
         <div>
           <h2 className="font-display text-xl text-[var(--gold-light)]">Privacy & Safety</h2>

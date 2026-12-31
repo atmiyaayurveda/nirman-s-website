@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CATEGORIES, STAGES } from "@/data/sections";
+import { GAMES, QUIZZES, EXPERIMENTS, ACTIVITIES, MAKE_AND_DO, STORIES, VALUE_LESSONS, HERO_STORIES, CARD_SETS, VIDEOS, FAMILY_TIME } from "@/data/content";
 import { DocumentTitle } from "@/components/DocumentTitle";
 import { useNirmaan } from "@/lib/nirmaanStore";
 import { greetingForHour } from "@/lib/progress";
@@ -68,6 +69,19 @@ export default function HomePage() {
           />
           <figcaption className="text-center text-sm text-[var(--brown)] py-2">Concept placeholder. Designer redraw required.</figcaption>
         </figure>
+      </section>
+
+      <section className="wrap py-8" aria-labelledby="proof-heading">
+        <h2 id="proof-heading" className="sr-only">Real numbers from our content</h2>
+        <div className="flex flex-wrap gap-3 items-center">
+          <span className="px-4 py-2 rounded-full bg-[var(--cotton)] border border-[var(--line)] text-sm font-semibold text-[var(--maroon)]">Playgroup to 10th Standard</span>
+          <span className="px-4 py-2 rounded-full bg-[var(--cotton)] border border-[var(--line)] text-sm font-semibold text-[var(--maroon)]">{GAMES.length + QUIZZES.length + EXPERIMENTS.length} games and labs</span>
+          <span className="px-4 py-2 rounded-full bg-[var(--cotton)] border border-[var(--line)] text-sm font-semibold text-[var(--maroon)]">{ACTIVITIES.length + MAKE_AND_DO.length} interactive Playbooks</span>
+          <span className="px-4 py-2 rounded-full bg-[var(--cotton)] border border-[var(--line)] text-sm font-semibold text-[var(--maroon)]">{STORIES.length + VALUE_LESSONS.length + HERO_STORIES.length} stories and lessons</span>
+          <span className="px-4 py-2 rounded-full bg-[var(--cotton)] border border-[var(--line)] text-sm font-semibold text-[var(--maroon)]">{CARD_SETS.length} card sets</span>
+          <span className="px-4 py-2 rounded-full bg-[var(--cotton)] border border-[var(--line)] text-sm font-semibold text-[var(--maroon)]">{VIDEOS.length} videos</span>
+          <span className="px-4 py-2 rounded-full bg-[var(--cotton)] border border-[var(--line)] text-sm font-semibold text-[var(--maroon)]">{FAMILY_TIME.length} family activities</span>
+        </div>
       </section>
 
       <section className="wrap pb-16">

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { siteConfig } from "@/config/site";
 import { CATEGORIES, PUBLIC_NAV } from "@/data/sections";
+import { FEATURES } from "@/data/features";
 import { useNirmaan } from "@/lib/nirmaanStore";
 
 export function BrandMark() {
@@ -92,6 +93,13 @@ export function Navbar() {
                 </ul>
               </div>
             ))}
+            {FEATURES.partnerProgramme && (
+              <div>
+                <Link href="/partners" className="font-semibold text-[var(--maroon)]">
+                  Partners
+                </Link>
+              </div>
+            )}
           </div>
         </div>
       )}
